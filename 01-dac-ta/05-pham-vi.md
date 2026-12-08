@@ -36,11 +36,11 @@ Nguồn: `00-ke-hoach/THONG-TIN-NGHIEP-VU.md` & Đề tài `QL32-W` (`BM01a - De
 | Ứng dụng di động cài đặt riêng (Mobile App Native APK/iOS) | Thiết kế **Web Responsive (`≥ 375px`)** chạy trực tiếp trên trình duyệt điện thoại cho Tổ trưởng & Công nhân |
 | Gửi thông báo qua Email, SMS, Zalo OA hoặc Push Notification nền | Cảnh báo hiển thị trực tiếp **in-app**, trên **Dashboard TV xưởng** và qua **Chatbot** |
 | Tự huấn luyện / fine-tune mô hình học máy hoặc cho AI tự ý sửa đơn hàng / sản lượng / bảng lương | Dùng LLM thương mại qua API (CommandCode); chỉ mở Read-tools và **1 Write-tool cập nhật cảnh báo có xác nhận** |
-| Đấu nối đồng bộ trực tiếp vào phần mềm nội bộ / ERP sẵn có của doanh nghiệp | Khảo sát thực tế tuần 1; dùng seed mô phỏng khi phát triển và **nạp bộ dữ liệu mẫu thực tế đã ẩn danh PII lên Render để người dùng thật UAT ở tuần 6–7** |
+| Đấu nối đồng bộ trực tiếp vào phần mềm nội bộ / ERP sẵn có của doanh nghiệp | Khảo sát thực tế tại Xưởng may TBK ở Sprint 1; dùng seed mô phỏng khi phát triển và **nạp bộ dữ liệu mẫu thực tế đã ẩn danh PII lên Render (tên miền `.com`) để người dùng thật UAT ở Sprint 7 (`29/12/2026–04/01/2027`)** |
 
 ## 4. Ràng buộc triển khai & Mua sắm (Make-or-Buy)
 
-- **Triển khai công khai:** Ứng dụng Web chạy thật trên **Render** kèm tài liệu API Swagger, phục vụ demo từng Sprint Review, UAT tại đơn vị và buổi bảo vệ cuối kỳ (kèm video demo 5–7 phút).
+- **Triển khai công khai:** Ứng dụng Web chạy thật trên **Render** gắn **tên miền riêng `.com`** kèm tài liệu API Swagger, phục vụ demo từng Sprint Review, UAT tại Xưởng may TBK và buổi bảo vệ cuối kỳ (kèm video demo 5–7 phút).
 - **Quyết định Làm hay Mua (Make-or-Buy):**
-  - **Mua / Thuê dịch vụ sẵn có:** Dịch vụ LLM (**CommandCode Provider API**) và hạ tầng Cloud Hosting (**Render**).
+  - **Mua / Thuê dịch vụ sẵn có:** Dịch vụ LLM (**CommandCode Provider API**), hạ tầng Cloud Hosting (**Render Web Starter + PostgreSQL Basic**) và **Tên miền `.com` năm đầu (`25.000 VNĐ`)**.
   - **Tự phát triển:** Toàn bộ Frontend, Backend REST API, CSDL, bộ quy tắc tiến độ–cảnh báo–năng suất–lương khoán, tài liệu SOP nội bộ và tầng điều phối Tool Calling cho Chatbot.

@@ -1,18 +1,20 @@
-# Phân công BE — FE — FULL (nhóm 3 người)
+# Phân công BE — FE — FULL (Nhóm 12 — Xưởng may TBK)
 
-## 1. Vai trò người
+## 1. Vai trò người & Đơn giá dự toán (WBS 8 Sprints)
 
-| Luồng | Người | Trách nhiệm học phần / kỹ thuật |
-|---|---|---|
-| **FE** | Thành viên 1 | Frontend Developer; UI/UX & Truyền thông; hỗ trợ BA |
-| **BE** | Thành viên 2 | Backend Developer; hỗ trợ BA; QA/QC |
-| **FULL** | Thành viên 3 | Fullstack / Tech Lead; QA/QC; chatbot CommandCode; Render; E2E |
+| Luồng | Họ và tên | Vai trò chính thức | Trách nhiệm học phần / kỹ thuật | Giờ kế hoạch & Đơn giá thị trường |
+|---|---|---|---|---|
+| **FE / UI-UX** | **Phan Quốc Bảo** | Frontend Developer, UI/UX Designer | Thiết kế Figma UI/UX 5 vai trò (Desktop + Mobile ≥ 375px + TV `1920×1080`), code giao diện FE toàn bộ Epic E1–E10, biên tập video demo 5–7 phút | `96h` @ `75.000 VNĐ/h` = `7.200.000 VNĐ` |
+| **BE / BA / QA** | **Trần Ngô Trung Kiên** | Backend Developer, Business Analyst/BA, QA/QC – Tester | Khảo sát Xưởng may TBK (AI, thực tế, biểu mẫu), đặc tả FR/NFR, bộ 6 sơ đồ phân tích (Use Case 2 cấp, Activity, Sequence, Class, ERD, RD), code Backend API + Swagger + DB PostgreSQL, kiểm thử Manual & Hộp đen + UAT ẩn danh PII | `124h` @ `80.000 VNĐ/h` = `9.920.000 VNĐ` |
+| **FULL / Lead / QA** | **Đỗ Minh Trực** | Fullstack Developer, Developer (Tech Lead), QA/QC – Tester | Tech Lead kiến trúc & PM/SM (GitHub GitFlow, Jira `TS`, WBS MS Project/Excel), thiết kế & tích hợp AI Chatbot CommandCode + SOP + Tool calling, ghép FE↔BE & TV Kiosk, Unit/Auto Testing (Hộp trắng) & CI/CD, Deploy Render + Tên miền `.com` | `128h` @ `90.000 VNĐ/h` = `11.520.000 VNĐ` |
+
+> **Khung thời gian & tổng lực:** **`17/11/2026 – 11/01/2027`** (**56 ngày lịch / 40 ngày làm việc** — làm part-time 4h/ngày, nghỉ Tết Dương lịch 01/01/2027, làm bù Thứ Bảy 26/12/2026). Tổng `348 giờ` thực hiện (`72,5%` công suất tối đa `480h`, 0% quá tải). Nguồn chi tiết từng đầu việc & ngày công: [`02-ho-so-qlda/Nhom12-TBK-WBS-Ke-Hoach-Chi-Phi-8-Sprints-QL32-W.xlsx`](../02-ho-so-qlda/Nhom12-TBK-WBS-Ke-Hoach-Chi-Phi-8-Sprints-QL32-W.xlsx) và [`02-ho-so-qlda/MSProject-WBS-8-Sprints-QL32-W.xml`](../02-ho-so-qlda/MSProject-WBS-8-Sprints-QL32-W.xml).
 
 ## 2. Định nghĩa ownership
 
-- **BE:** CSDL ≥ 8 bảng (~14 bảng khái niệm), REST + Swagger, auth/RBAC + TV Kiosk Token, rule biến động đơn – tiến độ – 3 loại cảnh báo – năng suất – lương khoán, khóa/mở khóa SL có audit, seed + dữ liệu UAT ẩn danh, handler read-tools & `acknowledge_alert`, chat log API  
-- **FE:** Layout theo role (Desktop cho KH/GD/Admin, Mobile Web `≥ 375px` cho TT/CN), CRUD danh mục mã hàng & đơn, nhập SL giờ chuyền + phân bổ SL ca công nhân, báo cáo, TV kiosk `1920×1080`, trang Cá nhân Công nhân, chat widget (có xác nhận write-tool)  
-- **FULL:** Ghép FE↔BE, contract API, tài liệu SOP nội bộ + LLM Provider API + prompt + tool orchestration, deploy Render, kịch bản demo/UAT, smoke E2E & bộ ≥ 30 câu test AI  
+- **Kiên (BE / BA / QA):** Tài liệu khảo sát, FR/NFR & 6 sơ đồ UML/CSDL; CSDL ≥ 8 bảng (~14 bảng khái niệm), REST + Swagger, auth/RBAC + TV Kiosk Token, rule biến động đơn – tiến độ – 3 loại cảnh báo – năng suất – lương khoán, khóa/mở khóa SL có audit, seed + dữ liệu UAT ẩn danh, handler read-tools & `acknowledge_alert`, chat log API, Test Case Hộp đen & điều phối UAT tại Xưởng may TBK.
+- **Bảo (FE / UI-UX):** Prototype Figma FE UI/UX; Layout theo role (Desktop cho KH/GD/Admin, Mobile Web `≥ 375px` cho TT/CN), CRUD danh mục mã hàng & đơn, nhập SL giờ chuyền + phân bổ SL ca công nhân, báo cáo, TV kiosk `1920×1080`, trang Cá nhân Công nhân, chat widget (có xác nhận write-tool), quay dựng video demo 5–7 phút.
+- **Trực (FULL / Tech Lead / QA):** Quản trị GitHub GitFlow (`TS-…`), Jira `TBK Scrum (TS)`, MS Project / EVM; ghép FE↔BE, contract API, tài liệu SOP nội bộ + LLM CommandCode Provider API + prompt + tool orchestration, kiểm thử tự động Hộp trắng (Unit/Integration/API test + ≥ 30 câu test AI), deploy Render + trỏ tên miền `.com` (`25.000 VNĐ/năm` đầu), smoke E2E.
 
 ## 3. Ma trận epic
 
@@ -29,9 +31,7 @@
 | E9 | Lương khoán (Tốt) | Đơn giá SKU + tính/chốt kỳ lương (khóa SL kỳ) | Màn hình kỳ lương + phiếu lương CN | Đối soát với SL công nhân ca |
 | E10 | Tool calling qua API (Tốt) | Read handlers + `acknowledge_alert` handler | Thẻ xác nhận thao tác trên chat | Orchestrator + human-in-the-loop + audit |
 
-## 4. Backlog nhập (user story rút gọn)
-
-Chưa ước lượng story point / chi phí.
+## 4. Backlog nhập (user story rút gọn — ước lượng chi tiết theo giờ & chi phí tại `02-ho-so-qlda/Nhom12-TBK-WBS-Ke-Hoach-Chi-Phi-8-Sprints-QL32-W.xlsx`)
 
 - **E1** As user/công nhân, I want đăng nhập đúng vai (và xem trang Cá nhân chỉ đọc nếu là CN) so that dữ liệu được phân quyền chặt.  
 - **E2** As Kế hoạch, I want quản lý Danh mục Mã hàng dùng chung và Đơn hàng (có điều chỉnh biến động hợp lệ) so that dữ liệu sản xuất chuẩn hóa.  
@@ -48,19 +48,22 @@ Chưa ước lượng story point / chi phí.
 
 | Từ → Sang | Artifact |
 |---|---|
-| BE → FE | Swagger + ví dụ JSON + mã lỗi (`409` khi sửa bản ghi đã chốt hoặc SL ca lệch tổng) |
-| FE → FULL | Link màn hình / Figma hoặc screenshot (Desktop + Mobile `375px` + TV `1920×1080`) + danh sách route |
-| FULL → cả nhóm | URL Render, tài khoản demo đủ 5 vai, Kiosk Token mẫu, checklist smoke E2E |
-| FULL → BE | Tài liệu SOP nội bộ + schema read-tools & `acknowledge_alert` |
-| BE → FULL | Seed script + bộ dữ liệu UAT ẩn danh PII |
+| BE / BA (Kiên) → FE, FULL | Tài liệu khảo sát Xưởng may TBK, đặc tả FR/NFR, bộ 6 sơ đồ phân tích, Swagger + ví dụ JSON + mã lỗi (`409` khi sửa bản ghi đã chốt hoặc SL ca lệch tổng) |
+| FE / UI-UX (Bảo) → BE, FULL | Prototype Figma UI/UX 5 vai trò (Desktop + Mobile `375px` + TV `1920×1080`) + danh sách route + Video demo 5–7 phút |
+| FULL / Tech Lead (Trực) → cả nhóm | GitHub/Jira (`TS-…`), URL Render + tên miền `.com`, tài khoản demo đủ 5 vai, Kiosk Token mẫu, checklist smoke E2E & test AI tự động |
+| FULL / Tech Lead (Trực) → BE (Kiên) | Tài liệu SOP nội bộ + schema read-tools & `acknowledge_alert` |
+| BE / QA (Kiên) → FULL (Trực) | Seed script + bộ dữ liệu UAT ẩn danh PII + biên bản Test Case Hộp đen & UAT |
 
-## 6. Gợi ý nhịp kỹ thuật (8 tuần đề bài)
+## 6. Lộ trình 8 Sprints — 6 Giai đoạn (`17/11/2026 – 11/01/2027`, 56 ngày lịch / 40 ngày làm việc)
 
-- **Sprint 0 (Tuần 1):** Khảo sát đơn vị thực tế + chốt Cổng 0 & đặc tả + chốt Q10 stack + lập GitHub/Jira/MS Project  
-- **Sprint 1 (Tuần 2–3):** E1–E3  
-- **Sprint 2 (Tuần 4–5):** E4–E6 + E7 cơ bản (báo cáo giữa kỳ tuần 5)  
-- **Sprint 3 (Tuần 6–7):** E8–E10 + nạp dữ liệu UAT ẩn danh & chạy UAT tại đơn vị  
-- **Tuần 8:** Hoàn thiện hồ sơ D01–D27, quay video 5–7 phút, phát hành & bảo vệ  
+- **Sprint 1 (`17/11–23/11/2026`, 5 ngày công — GĐ 1. Khảo sát):** Khảo sát Xưởng may TBK (AI, thực tế, quy trình nghiệp vụ, biểu mẫu) + lập GitHub/Jira `TS`/WBS & Tôn chỉ dự án.  
+- **Sprint 2 (`24/11–30/11/2026`, 5 ngày công — GĐ 2. Phân tích):** Chốt FR (tương tác), NFR (không tương tác) + bộ 6 sơ đồ phân tích hệ thống (Use Case 2 cấp, Activity, Sequence, Class, ERD, RD).  
+- **Sprint 3 (`01/12–07/12/2026`, 5 ngày công — GĐ 3. Thiết kế):** Thiết kế Figma FE UI/UX 5 vai trò + Thiết kế chi tiết BE/CSDL/AI + Ký duyệt Cổng `CHO-DUYET.md`.  
+- **Sprint 4 (`08/12–14/12/2026`, 5 ngày công — GĐ 4. Code Phần 1):** Code E1–E3 (Auth/RBAC, Danh mục Mã hàng & Đơn hàng biến động, Chuyền & Kế hoạch) trên GitFlow & Jira `TS`.  
+- **Sprint 5 (`15/12–21/12/2026`, 5 ngày công — GĐ 4. Code Phần 2):** Code E4–E6 (Sản lượng 2 tầng, 3 Cảnh báo, Báo cáo Năng suất VTI) + API CommandCode cho Chatbot.  
+- **Sprint 6 (`22/12–28/12/2026`, 6 ngày công — GĐ 4. Code Phần 3, gồm ngày làm bù T7 `26/12/2026`):** Code E7–E10 (Chatbot Tool Calling, Dashboard TV Kiosk, Lương khoán) & ghép FE↔BE hoàn chỉnh.  
+- **Sprint 7 (`29/12/2026–04/01/2027`, 4 ngày công — GĐ 5. Testing & UAT, nghỉ Tết Dương lịch `01/01/2027`):** Manual Testing + Auto Testing (Hộp trắng Unit/API & Hộp đen + ≥ 30 câu test AI) + Nạp dữ liệu mẫu ẩn danh PII & UAT tại Xưởng may TBK.  
+- **Sprint 8 (`05/01–11/01/2027`, 5 ngày công — GĐ 6. Deploy & Đóng dự án):** Mua tên miền `.com` (`25.000 VNĐ/năm` đầu) + cấu hình SSL/Hosting Render, quay Video demo 5–7 phút, hoàn thiện hồ sơ D01–D27, phát hành `Tag v1.0` & Bảo vệ.  
 
 ## 7. Kiểm soát rủi ro kỹ thuật & nghiệp vụ
 

@@ -72,6 +72,12 @@ Desktop.ini
 *.tmp
 *.bak
 
-# 9. File bóc tách nháp & tài liệu PDF đề gốc chỉ lưu local / Drive nhóm
+# 9. File bóc tách nháp & tài liệu nhị phân Office/PDF/Archive tham khảo chỉ lưu local / Drive nhóm
 _pdf_extract.txt
 BM01a - De bai do an QLDA CNTT (MAN104) v1.pdf
+*.docx
+*.xlsx
+*.pptx
+*.zip
+OneDrive_*/
+WBS_QLHS_*.html
