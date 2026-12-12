@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "project": "QL32-W",
+  "jira_key": "TS-91",
+  "provider": "https://api.commandcode.ai/provider/v1/chat/completions",
+  "notes": "Backend filters this array by user RBAC roles BEFORE sending to LLM and re-validates BEFORE execution. Write-tool acknowledge_alert ALWAYS runs 2-step Human-in-the-loop confirmation.",
+  "tools": [
+    {
+      "x_rbac_roles": ["ADMIN", "PLANNER", "DIRECTOR", "LINE_LEADER"],
+      "x_access_type": "READ",
+      "x_scope_rule": "LINE_LEADER restricted to orders assigned to req.user.line_ids",
+      "type": "function",
+      "function": {
+        "name": "get_order_progress",
+        "description": "Tra cứu tiến độ hoàn thành chi tiết của đơn hàng sản xuất hoặc mã hàng (SKU) từ sản lượng đạt chuẩn đã chốt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_code": {
+              "type": "string",
+              "description": "Mã đơn hàng cần tra cứu (ví dụ: DH-2026-001). Để trống nếu lọc theo trạng thái hoặc khách hàng."
+            },
+            "sku_code": {
+              "type": "string",
+              "description": "Mã hàng / SKU (ví dụ: AO-POLO-01)."
+            },
+            "status": {
+              "type": "string",
+              "enum": ["DRAFT", "PLANNED", "IN_PROGRESS", "COMPLETED", "CANCELLED"],
+              "description": "Lọc theo trạng thái đơn hàng."
+            },
+            "only_overdue": {
+              "type": "boolean",
+              "description": "Nếu true, chỉ trả về các đơn hàng đang quá hạn giao."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10,
+              "description": "Số lượng đơn tối đa trả về."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["ADMIN", "PLANNER", "DIRECTOR", "LINE_LEADER"],
+      "x_access_type": "READ",
+      "x_scope_rule": "LINE_LEADER restricted to req.user.line_ids (server overrides line_code if unauthorized)",
+      "type": "function",
+      "function": {
+        "name": "get_line_status",
+        "description": "Xem tình trạng kế hoạch sản xuất, sản lượng đạt chuẩn theo giờ/ca và số công nhân đứng chuyền thực tế trong ngày.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "line_code": {
+              "type": "string",
+              "description": "Mã chuyền may (ví dụ: CHUYEN-01). Để trống để xem tất cả chuyền trong phạm vi quyền."
+            },
+            "work_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Ngày cần tra cứu định dạng YYYY-MM-DD. Mặc định là ngày hiện tại."
+            },
+            "shift_code": {
+              "type": "string",
+              "description": "Mã ca làm việc (ví dụ: CA-SANG, CA-CHIEU)."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["ADMIN", "PLANNER", "DIRECTOR", "LINE_LEADER"],
+      "x_access_type": "READ",
+      "x_scope_rule": "LINE_LEADER restricted to alerts on req.user.line_ids",
+      "type": "function",
+      "function": {
+        "name": "list_production_alerts",
+        "description": "Liệt kê các cảnh báo sản xuất (đơn quá hạn giao, chuyền hụt kế hoạch ngày, chậm nhập sản lượng giờ).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "alert_type": {
+              "type": "string",
+              "enum": ["OVERDUE_ORDER", "UNDER_DAILY_TARGET", "LATE_HOURLY_OUTPUT"],
+              "description": "Loại cảnh báo cần lọc."
+            },
+            "status": {
+              "type": "string",
+              "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "IGNORED"],
+              "default": "OPEN",
+              "description": "Trạng thái xử lý cảnh báo."
+            },
+            "line_code": {
+              "type": "string",
+              "description": "Lọc theo mã chuyền cụ thể."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "default": 15,
+              "description": "Số cảnh báo tối đa trả về."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["ADMIN", "PLANNER", "DIRECTOR"],
+      "x_access_type": "READ",
+      "x_scope_rule": "Full workshop productivity summary using VTI Solutions formula",
+      "type": "function",
+      "function": {
+        "name": "get_productivity_summary",
+        "description": "Tổng hợp năng suất chuyền/đơn hàng (sản phẩm/giờ công) và % hiệu suất so với định mức chuẩn theo công thức VTI Solutions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "from_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Ngày bắt đầu kỳ thống kê (YYYY-MM-DD)."
+            },
+            "to_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Ngày kết thúc kỳ thống kê (YYYY-MM-DD)."
+            },
+            "group_by": {
+              "type": "string",
+              "enum": ["LINE_DAY", "LINE_WEEK", "ORDER", "SKU"],
+              "default": "LINE_DAY",
+              "description": "Trục tổng hợp năng suất."
+            },
+            "line_code": {
+              "type": "string",
+              "description": "Lọc riêng theo mã chuyền (tùy chọn)."
+            }
+          },
+          "required": ["from_date", "to_date"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["ADMIN", "DIRECTOR"],
+      "x_access_type": "READ",
+      "x_scope_rule": "Workshop-wide payroll period summary only for Admin and Director",
+      "type": "function",
+      "function": {
+        "name": "get_payroll_period",
+        "description": "Tóm tắt số liệu kỳ lương khoán toàn xưởng (tổng sản lượng đạt chuẩn đã chốt, tổng quỹ lương khoán, trạng thái Nháp/Đã chốt).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "period_code": {
+              "type": "string",
+              "description": "Mã kỳ lương (ví dụ: KL-2026-12). Nếu để trống sẽ trả kỳ lương gần nhất."
+            },
+            "status": {
+              "type": "string",
+              "enum": ["DRAFT", "LOCKED"],
+              "description": "Lọc theo trạng thái kỳ lương."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["WORKER"],
+      "x_access_type": "READ",
+      "x_scope_rule": "STRICTLY bound to req.user.worker_id from JWT; NEVER accepts worker_id from LLM args",
+      "type": "function",
+      "function": {
+        "name": "get_my_output_and_payroll",
+        "description": "Tra cứu sản lượng đạt chuẩn theo ca và phiếu lương khoán kỳ của chính công nhân đang đăng nhập.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "from_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Ngày bắt đầu tra cứu sản lượng ca (YYYY-MM-DD)."
+            },
+            "to_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Ngày kết thúc tra cứu sản lượng ca (YYYY-MM-DD)."
+            },
+            "period_code": {
+              "type": "string",
+              "description": "Mã kỳ lương muốn xem phiếu lương (tùy chọn)."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "x_rbac_roles": ["ADMIN", "PLANNER", "DIRECTOR"],
+      "x_access_type": "WRITE_CONFIRM_REQUIRED",
+      "x_scope_rule": "Two-step Human-in-the-loop: LLM call creates pending_action with confirmation_token; DB write executes ONLY after POST /api/chat/confirm-action",
+      "type": "function",
+      "function": {
+        "name": "acknowledge_alert",
+        "description": "Đề xuất cập nhật trạng thái xử lý một cảnh báo sản xuất (sang Đang xử lý hoặc Đã xử lý kèm ghi chú). BẮT BUỘC qua bước người dùng xác nhận trên giao diện trước khi ghi DB.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "alert_id": {
+              "type": "string",
+              "description": "Mã hoặc ID của cảnh báo cần cập nhật trạng thái."
+            },
+            "new_status": {
+              "type": "string",
+              "enum": ["IN_PROGRESS", "RESOLVED"],
+              "description": "Trạng thái mới đề xuất: IN_PROGRESS (Đang xử lý) hoặc RESOLVED (Đã xử lý)."
+            },
+            "resolution_note": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 500,
+              "description": "Ghi chú phương án/kết quả xử lý cảnh báo (bắt buộc tối thiểu 5 ký tự)."
+            }
+          },
+          "required": ["alert_id", "new_status", "resolution_note"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
