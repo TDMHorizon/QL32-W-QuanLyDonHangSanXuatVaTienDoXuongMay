@@ -6,6 +6,7 @@ import yaml from 'js-yaml';
 import path from 'path';
 import swaggerUi from 'swagger-ui-express';
 import authRoutes from './routes/auth.routes';
+import chatRoutes from './routes/chat.routes';
 import ordersRoutes from './routes/orders.routes';
 import plansRoutes from './routes/plans.routes';
 import productsRoutes from './routes/products.routes';
@@ -37,6 +38,7 @@ app.use('/api/v1', authRoutes);
 app.use('/api/v1', productsRoutes);
 app.use('/api/v1', ordersRoutes);
 app.use('/api/v1', plansRoutes);
+app.use('/api/v1', chatRoutes);
 
 if (require.main === module) {
   app.listen(PORT, () => {
