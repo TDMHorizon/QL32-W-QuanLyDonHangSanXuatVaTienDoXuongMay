@@ -1,0 +1,274 @@
+openapi: 3.0.3
+info:
+  title: QL32-W — Garment Production & AI Chatbot API
+  version: 1.0.0
+  description: >
+    REST API cho hệ thống quản lý đơn hàng sản xuất & tiến độ Xưởng may TBK tích hợp Chatbot AI CommandCode (Đồ án MAN104 — Nhóm 12).
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local Development
+  - url: https://api.tbk-garment.com/api/v1
+    description: Production (Render + .com)
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    KioskToken:
+      type: apiKey
+      in: header
+      name: x-kiosk-token
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, example: admin@tbk.vn }
+        password: { type: string, example: "123456" }
+    ProductInput:
+      type: object
+      required: [sku, name, standardProductivity, unitPieceRate]
+      properties:
+        sku: { type: string, example: "SM-01" }
+        name: { type: string, example: "Áo sơ mi nam dài tay" }
+        unit: { type: string, example: "Cái" }
+        standardProductivity: { type: number, example: 12.5 }
+        unitPieceRate: { type: number, example: 18000 }
+        description: { type: string }
+    OrderInput:
+      type: object
+      required: [orderCode, customerName, dueDate, items]
+      properties:
+        orderCode: { type: string, example: "DH-2026-001" }
+        customerName: { type: string, example: "Khách hàng KH-01" }
+        dueDate: { type: string, format: date, example: "2026-12-30" }
+        items:
+          type: array
+          items:
+            type: object
+            required: [productId, orderedQty]
+            properties:
+              productId: { type: integer }
+              orderedQty: { type: integer, minimum: 1 }
+    OrderAdjustRequest:
+      type: object
+      required: [adjustmentReason]
+      properties:
+        dueDate: { type: string, format: date }
+        status: { type: string, enum: [NEW, IN_PRODUCTION, COMPLETED, CANCELLED] }
+        adjustmentReason: { type: string, example: "Khách đổi hạn giao do trễ vải" }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              orderItemId: { type: integer }
+              orderedQty: { type: integer }
+    PlanInput:
+      type: object
+      required: [orderItemId, productionLineId, shiftId, planDate, targetQty]
+      properties:
+        orderItemId: { type: integer }
+        productionLineId: { type: integer }
+        shiftId: { type: integer }
+        planDate: { type: string, format: date }
+        targetQty: { type: integer, minimum: 1 }
+    ChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string, example: "Tiến độ đơn DH-2026-001 hôm nay thế nào?" }
+        confirmAction:
+          type: object
+          properties:
+            toolName: { type: string, example: "acknowledge_alert" }
+            alertId: { type: integer }
+            note: { type: string }
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Health check service & database
+      responses:
+        "200": { description: Service healthy }
+
+  /auth/login:
+    post:
+      tags: [E1 - Auth & RBAC]
+      summary: Đăng nhập lấy JWT & danh sách vai trò
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200": { description: Login success }
+        "401": { description: Invalid credentials }
+
+  /auth/me:
+    get:
+      tags: [E1 - Auth & RBAC]
+      security: [{ BearerAuth: [] }]
+      summary: Lấy thông tin tài khoản hiện tại & vai trò
+      responses:
+        "200": { description: Current user profile }
+
+  /me/outputs:
+    get:
+      tags: [E1 - Cá nhân Công nhân]
+      security: [{ BearerAuth: [] }]
+      summary: Công nhân xem sản lượng cá nhân (chỉ đọc)
+      responses:
+        "200": { description: Worker shift outputs }
+
+  /me/payslips:
+    get:
+      tags: [E1 - Cá nhân Công nhân]
+      security: [{ BearerAuth: [] }]
+      summary: Công nhân xem phiếu lương khoán cá nhân (chỉ đọc)
+      responses:
+        "200": { description: Worker payslips }
+
+  /products:
+    get:
+      tags: [E2 - Danh mục Mã hàng]
+      security: [{ BearerAuth: [] }]
+      summary: Danh sách mã hàng dùng chung (SKU, NS định mức, đơn giá khoán)
+      responses:
+        "200": { description: List of products }
+    post:
+      tags: [E2 - Danh mục Mã hàng]
+      security: [{ BearerAuth: [] }]
+      summary: Tạo mã hàng mới (Admin / Kế hoạch)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductInput" }
+      responses:
+        "201": { description: Product created }
+
+  /products/{id}:
+    patch:
+      tags: [E2 - Danh mục Mã hàng]
+      security: [{ BearerAuth: [] }]
+      summary: Cập nhật thông tin mã hàng & đơn giá khoán
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Product updated }
+
+  /orders:
+    get:
+      tags: [E2 - Đơn hàng & Biến động]
+      security: [{ BearerAuth: [] }]
+      summary: Danh sách đơn hàng sản xuất kèm tiến độ
+      responses:
+        "200": { description: List of orders }
+    post:
+      tags: [E2 - Đơn hàng & Biến động]
+      security: [{ BearerAuth: [] }]
+      summary: Tạo đơn hàng mới (Admin / Kế hoạch)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OrderInput" }
+      responses:
+        "201": { description: Order created }
+
+  /orders/{id}:
+    patch:
+      tags: [E2 - Đơn hàng & Biến động]
+      security: [{ BearerAuth: [] }]
+      summary: Điều chỉnh biến động đơn hàng (kiểm tra SL mới >= SL đã may, bắt buộc lý do)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OrderAdjustRequest" }
+      responses:
+        "200": { description: Order adjusted }
+        "409": { description: Conflict — SL mới nhỏ hơn SL đã may }
+
+  /lines:
+    get:
+      tags: [E3 - Chuyền, Ca & Kế hoạch]
+      security: [{ BearerAuth: [] }]
+      summary: Danh sách chuyền may
+      responses:
+        "200": { description: List of production lines }
+    post:
+      tags: [E3 - Chuyền, Ca & Kế hoạch]
+      security: [{ BearerAuth: [] }]
+      summary: Tạo chuyền may mới
+      responses:
+        "201": { description: Line created }
+
+  /shifts:
+    get:
+      tags: [E3 - Chuyền, Ca & Kế hoạch]
+      security: [{ BearerAuth: [] }]
+      summary: Danh sách khung ca làm việc
+      responses:
+        "200": { description: List of shifts }
+
+  /plans:
+    get:
+      tags: [E3 - Chuyền, Ca & Kế hoạch]
+      security: [{ BearerAuth: [] }]
+      summary: Danh sách kế hoạch chuyền (lọc date, lineId, shiftId)
+      responses:
+        "200": { description: List of production plans }
+    post:
+      tags: [E3 - Chuyền, Ca & Kế hoạch]
+      security: [{ BearerAuth: [] }]
+      summary: Gán mã hàng vào chuyền theo ngày + ca
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlanInput" }
+      responses:
+        "201": { description: Plan created }
+
+  /tv/board:
+    get:
+      tags: [E8 - Dashboard TV Kiosk]
+      security: [{ KioskToken: [] }]
+      summary: Dữ liệu màn hình TV Kiosk 1920x1080 chỉ đọc
+      responses:
+        "200": { description: TV Kiosk board payload }
+        "401": { description: Invalid TV Kiosk Token }
+
+  /chat:
+    post:
+      tags: [E7 & E10 - Chatbot AI CommandCode]
+      security: [{ BearerAuth: [] }]
+      summary: Gửi câu hỏi tới Chatbot AI (nạp SOP + gọi CommandCode + lưu chat_logs)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatRequest" }
+      responses:
+        "200": { description: Chatbot reply + tool traces }
+
+  /chat/logs:
+    get:
+      tags: [E7 & E10 - Chatbot AI CommandCode]
+      security: [{ BearerAuth: [] }]
+      summary: Xem lịch sử chat_logs (Admin / QA)
+      responses:
+        "200": { description: Chat logs list }
