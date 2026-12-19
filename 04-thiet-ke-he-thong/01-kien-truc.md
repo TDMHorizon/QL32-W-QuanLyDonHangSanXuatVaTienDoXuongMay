@@ -17,8 +17,8 @@
 ## 2. Triển khai
 
 - Hosting & Tên miền: **Render** (Web Service Starter + PostgreSQL Basic) trỏ **tên miền riêng `.com`** (URL công khai chính thức)  
-- Secret: `COMMAND_CODE_API_KEY`, `TV_KIOSK_TOKEN` (và chuỗi kết nối DB) qua env  
-- Tách 1 service fullstack hay FE+BE riêng: chốt tại Sprint 3 (`01/12–07/12/2026`)  
+- Secret: `COMMAND_CODE_API_KEY`, `TV_KIOSK_TOKEN`, `JWT_SECRET`, `DATABASE_URL` qua env  
+- **Tech Stack đã chốt (Mốc M3 — `19/12/2026`):** Monorepo tách 2 thư mục `frontend/` (**React + Vite + TypeScript + Tailwind CSS**) và `backend/` (**Node.js + Express + TypeScript + Prisma ORM + Swagger/OpenAPI**), CSDL **PostgreSQL** (17 bảng), CI bằng **GitHub Actions**  
 
 ## 3. Phân ranh giới FE / BE / FULL
 
