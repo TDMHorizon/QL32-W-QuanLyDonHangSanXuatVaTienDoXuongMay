@@ -3,17 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@tbk.vn' },
-  { label: 'Giám đốc', email: 'giamdoc@tbk.vn' },
-  { label: 'Kế hoạch', email: 'kehoach@tbk.vn' },
-  { label: 'Tổ trưởng', email: 'totruong1@tbk.vn' },
-  { label: 'Công nhân', email: 'cn02@tbk.vn' },
+  { label: 'Giám đốc', sub: 'giamdoc@tbk.vn', email: 'giamdoc@tbk.vn' },
+  { label: 'Kế hoạch', sub: 'kehoach@tbk.vn', email: 'kehoach@tbk.vn' },
+  { label: 'Tổ trưởng', sub: 'totruong1@tbk.vn', email: 'totruong1@tbk.vn' },
+  { label: 'Công nhân', sub: 'cn02@tbk.vn', email: 'cn02@tbk.vn' },
+  { label: 'Quản trị (Admin)', sub: 'admin@tbk.vn', email: 'admin@tbk.vn' },
 ];
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@tbk.vn');
+  const [email, setEmail] = useState('giamdoc@tbk.vn');
   const [password, setPassword] = useState('123456');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -24,7 +24,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(email, password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Đăng nhập thất bại');
     } finally {
@@ -33,42 +33,46 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-md border border-slate-200 p-6">
-        <div className="text-center mb-6">
-          <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-2">
-            QL32-W · Xưởng may TBK
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F5F3] p-6">
+      <div className="w-full max-w-[420px] bg-white rounded-[14px] border border-[#E4E4E7] p-8 flex flex-col gap-5">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center justify-center bg-[#1B365D] text-white font-mono-num font-bold text-[11px] px-2 py-1 rounded-[6px] tracking-wider">
+            TBK
           </span>
-          <h1 className="text-2xl font-bold text-slate-900">Đăng nhập hệ thống</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Quản lý đơn hàng sản xuất, tiến độ chuyền & Chatbot AI
+          <span className="text-[15px] font-semibold text-[#18181B]">Xưởng May TBK</span>
+        </div>
+
+        <div>
+          <h1 className="text-[20px] font-semibold text-[#18181B]">Đăng nhập hệ thống</h1>
+          <p className="text-[13px] text-[#71717A] mt-1">
+            Quản lý đơn hàng sản xuất, tiến độ chuyền & Trợ lý AI
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label className="block text-[12px] font-medium text-[#52525B] mb-1">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-[8px] border border-[#E4E4E7] px-3 py-2 text-[13px] focus:outline-none focus:border-[#1B365D]"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+            <label className="block text-[12px] font-medium text-[#52525B] mb-1">Mật khẩu</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-[8px] border border-[#E4E4E7] px-3 py-2 text-[13px] focus:outline-none focus:border-[#1B365D]"
             />
           </div>
 
           {error && (
-            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+            <div className="rounded-[8px] bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-[#B91C1C]">
               {error}
             </div>
           )}
@@ -76,15 +80,17 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 text-sm transition disabled:opacity-50"
+            className="w-full rounded-[8px] bg-[#1B365D] hover:bg-[#142947] text-white font-medium py-2.5 text-[13px] transition disabled:opacity-50"
           >
             {submitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-slate-200">
-          <p className="text-xs font-medium text-slate-500 mb-2">Chọn nhanh tài khoản demo (MK: 123456):</p>
-          <div className="flex flex-wrap gap-1.5">
+        <div className="pt-4 border-t border-[#E4E4E7]">
+          <p className="text-[11px] font-medium text-[#71717A] mb-2">
+            Chọn nhanh vai trò demo (Mật khẩu: <span className="font-mono-num">123456</span>)
+          </p>
+          <div className="grid grid-cols-2 gap-2">
             {DEMO_ACCOUNTS.map((acc) => (
               <button
                 key={acc.email}
@@ -93,9 +99,14 @@ export default function LoginPage() {
                   setEmail(acc.email);
                   setPassword('123456');
                 }}
-                className="px-2.5 py-1 rounded-md text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200"
+                className={`text-left px-2.5 py-2 rounded-[8px] border transition ${
+                  email === acc.email
+                    ? 'border-[#1B365D] bg-[#EEF2F7]'
+                    : 'border-[#E4E4E7] bg-white hover:border-[#1B365D]'
+                }`}
               >
-                {acc.label}
+                <div className="text-[12px] font-semibold text-[#18181B]">{acc.label}</div>
+                <div className="text-[11px] text-[#71717A] font-mono-num truncate">{acc.sub}</div>
               </button>
             ))}
           </div>
