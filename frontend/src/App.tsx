@@ -1,12 +1,40 @@
+import React from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import DashboardLayout from './pages/DashboardLayout';
+import LoginPage from './pages/LoginPage';
+import OrdersPage from './pages/OrdersPage';
+import PlansPage from './pages/PlansPage';
+import ProductsPage from './pages/ProductsPage';
+import WorkerProfilePage from './pages/WorkerProfilePage';
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="p-8 text-center text-sm text-slate-500">Đang tải...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
-      <div className="max-w-lg w-full bg-white rounded-xl shadow-sm border border-slate-200 p-6 text-center">
-        <h1 className="text-xl font-bold text-slate-900">QL32-W — Xưởng may TBK</h1>
-        <p className="text-sm text-slate-600 mt-2">
-          Hệ thống Quản lý đơn hàng sản xuất & tiến độ xưởng may tích hợp Chatbot AI.
-        </p>
-      </div>
-    </div>
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<OrdersPage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="plans" element={<PlansPage />} />
+          <Route path="worker" element={<WorkerProfilePage />} />
+        </Route>
+      </Routes>
+    </AuthProvider>
   );
 }
