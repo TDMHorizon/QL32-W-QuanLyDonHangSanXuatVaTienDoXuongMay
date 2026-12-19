@@ -9,7 +9,7 @@
   <ScheduleFromStart>1</ScheduleFromStart>
   <StartDate>2026-11-17T08:00:00</StartDate>
   <FinishDate>2027-01-11T17:00:00</FinishDate>
-  <StatusDate>2026-12-08T08:00:00</StatusDate>
+  <StatusDate>2026-12-15T08:00:00</StatusDate>
   <CurrentDate>2026-12-08T08:00:00</CurrentDate>
   <FYStartDate>1</FYStartDate>
   <CriticalSlackLimit>0</CriticalSlackLimit>
@@ -456,7 +456,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>1</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT480M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] San tải: Trực (90k) → Kiên BA (80k), giảm 80k &amp; giải phóng 8h cho Trực</Notes>
       <PredecessorLink>
@@ -481,7 +481,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT480M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Bù ngay 08–09/12 bằng Mermaid/Draw.io</Notes>
       <PredecessorLink>
@@ -506,7 +506,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT480M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Bù ngay 08–09/12 song song 2.2 &amp; 2.3</Notes>
       <PredecessorLink>
@@ -531,7 +531,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>1</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT312M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Tiếp nối 35% đã có ở V1 → xuất hình chuẩn 10–11/12</Notes>
       <PredecessorLink>
@@ -556,7 +556,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>1</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT120M0S</RemainingWork>
       <OvertimeWork>PT120M0S</OvertimeWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Crashing T7 12/12 (2h OT × 1,5)</Notes>
@@ -582,7 +582,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT120M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Tiếp nối 50% đã lập WBS ở V1</Notes>
       <PredecessorLink>
@@ -612,7 +612,7 @@
       <Summary>0</Summary>
       <Milestone>1</Milestone>
       <Critical>1</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <Notes>[V2-B | Tuần 4 (Bù S2)] Dời từ 30/11 → 12/12 (đã bù xong trễ S2)</Notes>
       <PredecessorLink>
         <PredecessorUID>15</PredecessorUID>
@@ -664,7 +664,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT720M0S</RemainingWork>
       <OvertimeWork>PT240M0S</OvertimeWork>
       <Notes>[V2-B | Tuần 4 (S3)] Fast-track sau 2.3 (8h chuẩn + 4h T7 12/12 OT)</Notes>
@@ -690,7 +690,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT480M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4–5 (S3)] Chốt giao diện di động &amp; TV ngày 15/12</Notes>
       <PredecessorLink>
@@ -715,7 +715,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>1</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>75</PercentComplete>
       <RemainingWork>PT720M0S</RemainingWork>
       <Notes>[V2-B | Tuần 4–5 (S3)] Đường găng: mở khóa ngay cho 4.1.1 Code BE từ 17/12</Notes>
       <PredecessorLink>
@@ -765,7 +765,7 @@
       <Summary>0</Summary>
       <Milestone>0</Milestone>
       <Critical>0</Critical>
-      <PercentComplete>0</PercentComplete>
+      <PercentComplete>100</PercentComplete>
       <RemainingWork>PT720M0S</RemainingWork>
       <OvertimeWork>PT240M0S</OvertimeWork>
       <Notes>[V2-B | Tuần 4 (S3)] Fast-track sau 2.7 (8h chuẩn + 4h T7 12/12 OT)</Notes>
