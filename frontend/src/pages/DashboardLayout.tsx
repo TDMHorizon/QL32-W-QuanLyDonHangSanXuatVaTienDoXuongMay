@@ -38,7 +38,7 @@ export default function DashboardLayout() {
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'ai'; text: string; meta?: string }>>([
     {
       role: 'ai',
-      text: 'Xin chào! Tôi là Trợ lý AI Xưởng May TBK (CommandCode). Bạn có thể hỏi về tiến độ đơn hàng, năng suất VTI hoặc quy chế SOP nội bộ.',
+      text: 'Xin chào! Tôi là Trợ lý AI Xưởng May TBK. Bạn có thể hỏi về tiến độ đơn hàng, năng suất VTI hoặc quy chế SOP nội bộ.',
     },
   ]);
 
@@ -79,7 +79,7 @@ export default function DashboardLayout() {
         {
           role: 'ai',
           text: res.data.reply,
-          meta: `${res.data.latencyMs}ms · ${res.data.isFallback ? 'Fallback' : 'CommandCode API'}`,
+          meta: `${res.data.latencyMs}ms · ${res.data.isFallback ? 'Dữ liệu nhanh' : 'Trợ lý AI'}`,
         },
       ]);
     } catch (err: any) {
@@ -207,7 +207,7 @@ export default function DashboardLayout() {
                 </div>
               ))}
               {chatLoading && (
-                <div className="text-[12px] text-[#71717A] italic">Đang gọi CommandCode AI...</div>
+                <div className="text-[12px] text-[#71717A] italic">Đang phản hồi...</div>
               )}
             </div>
 

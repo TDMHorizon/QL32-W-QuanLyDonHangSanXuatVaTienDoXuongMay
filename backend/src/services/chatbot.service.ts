@@ -62,7 +62,7 @@ export async function processChatMessage(
   const liveSnapshot = await buildLiveWorkshopSnapshot();
   const apiKey = process.env.COMMAND_CODE_API_KEY;
   const baseUrl = (process.env.COMMAND_CODE_BASE_URL || 'https://api.commandcode.ai/provider/v1').replace(/\/$/, '');
-  const model = process.env.COMMAND_CODE_MODEL || 'anthropic/claude-3-5-sonnet';
+  const model = process.env.COMMAND_CODE_MODEL || 'deepseek/deepseek-v4-flash';
 
   let reply = '';
   let isFallback = false;
@@ -71,10 +71,8 @@ export async function processChatMessage(
   if (!apiKey || apiKey === 'your_commandcode_user_api_key_here') {
     isFallback = true;
     reply =
-      `[Chế độ Fallback — chưa cấu hình COMMAND_CODE_API_KEY]\n` +
-      `Tôi đã tiếp nhận câu hỏi của ${user.fullName} (${user.roles.join(', ')}): "${message}".\n\n` +
-      `Tóm tắt dữ liệu xưởng hiện tại:\n${liveSnapshot}\n\n` +
-      `Vui lòng cấu hình biến môi trường COMMAND_CODE_API_KEY trên máy local/Render để kích hoạt trả lời LLM đầy đủ.`;
+      `Hiện trợ lý AI đang chạy ở chế độ dữ liệu nhanh (chưa kích hoạt khóa API).\n\n` +
+      `Tóm tắt dữ liệu xưởng hiện tại:\n${liveSnapshot}`;
   } else {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 13500); // Đảm bảo NFR < 15s
@@ -103,19 +101,20 @@ export async function processChatMessage(
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        throw new Error(`CommandCode HTTP ${response.status}`);
+        const errBody = await response.text().catch(() => '');
+        throw new Error(`LLM HTTP ${response.status}: ${errBody.slice(0, 200)}`);
       }
 
       const data = (await response.json()) as any;
       reply =
         data?.choices?.[0]?.message?.content?.trim() ||
-        'Trợ lý AI không nhận được nội dung phản hồi từ CommandCode. Vui lòng thử lại.';
+        'Trợ lý AI chưa nhận được nội dung phản hồi. Vui lòng thử hỏi lại.';
     } catch (err) {
       clearTimeout(timeoutId);
       console.warn('[Chatbot Fallback]', err instanceof Error ? err.message : err);
       isFallback = true;
       reply =
-        `Hệ thống AI CommandCode đang bận hoặc quá thời gian phản hồi (< 15s). Đây là số liệu nhanh từ CSDL Xưởng may TBK:\n` +
+        `Trợ lý AI hiện đang bận hoặc phản hồi chậm (< 15s). Dưới đây là số liệu nhanh từ CSDL Xưởng may TBK:\n` +
         `${liveSnapshot}\n\nBạn có thể thử hỏi lại sau vài giây.`;
     }
   }
