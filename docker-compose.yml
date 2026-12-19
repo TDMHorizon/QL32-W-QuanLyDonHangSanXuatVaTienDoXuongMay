@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ql32w-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tbk_admin
+      POSTGRES_PASSWORD: tbk_password_2026
+      POSTGRES_DB: ql32w_tbk
+    ports:
+      - "5432:5432"
+    volumes:
+      - ql32w_pgdata:/var/lib/postgresql/data
+      - ./04-thiet-ke-he-thong/db/schema-postgresql-17-tables.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  ql32w_pgdata:
