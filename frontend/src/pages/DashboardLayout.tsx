@@ -1,6 +1,7 @@
 import {
   Bell,
   Calendar,
+  CheckCircle2,
   FileText,
   Layers,
   LayoutGrid,
@@ -12,6 +13,7 @@ import {
   TrendingUp,
   UserCheck,
   Wallet,
+  Wrench,
   X,
 } from 'lucide-react';
 import React, { useState } from 'react';
@@ -27,6 +29,25 @@ const ROLE_VI: Record<string, string> = {
   WORKER: 'Công nhân',
 };
 
+interface PendingAction {
+  confirmationToken: string;
+  toolName: string;
+  alertId: number;
+  alertTitle: string;
+  currentStatus: string;
+  newStatus: string;
+  resolutionNote: string;
+}
+
+interface ChatMsg {
+  role: 'user' | 'ai';
+  text: string;
+  meta?: string;
+  toolsCalled?: string[];
+  pendingAction?: PendingAction;
+  actionResolved?: 'CONFIRMED' | 'CANCELLED';
+}
+
 export default function DashboardLayout() {
   const { user, logout, hasRole } = useAuth();
   const { pathname } = useLocation();
@@ -35,10 +56,11 @@ export default function DashboardLayout() {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
-  const [messages, setMessages] = useState<Array<{ role: 'user' | 'ai'; text: string; meta?: string }>>([
+  const [confirmingToken, setConfirmingToken] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: 'ai',
-      text: 'Xin chào! Tôi là Trợ lý AI Xưởng May TBK. Bạn có thể hỏi về tiến độ đơn hàng, năng suất VTI hoặc quy chế SOP nội bộ.',
+      text: 'Xin chào! Tôi là Trợ lý AI Xưởng May TBK. Bạn có thể hỏi về tiến độ đơn hàng, cảnh báo sản xuất, năng suất VTI, lương khoán hoặc quy chế SOP nội bộ.',
     },
   ]);
 
@@ -69,7 +91,13 @@ export default function DashboardLayout() {
     setChatLoading(true);
     try {
       const res = await apiRequest<{
-        data: { reply: string; latencyMs: number; isFallback: boolean };
+        data: {
+          reply: string;
+          latencyMs: number;
+          isFallback: boolean;
+          toolsCalled?: string[];
+          pendingAction?: PendingAction;
+        };
       }>('/chat', {
         method: 'POST',
         body: JSON.stringify({ message: msg }),
@@ -80,6 +108,8 @@ export default function DashboardLayout() {
           role: 'ai',
           text: res.data.reply,
           meta: `${res.data.latencyMs}ms · ${res.data.isFallback ? 'Dữ liệu nhanh' : 'Trợ lý AI'}`,
+          toolsCalled: res.data.toolsCalled,
+          pendingAction: res.data.pendingAction,
         },
       ]);
     } catch (err: any) {
@@ -89,9 +119,33 @@ export default function DashboardLayout() {
     }
   }
 
+  async function handleConfirmAction(msgIndex: number, token: string, decision: 'CONFIRM' | 'CANCEL') {
+    setConfirmingToken(token);
+    try {
+      const res = await apiRequest<{ data: { ok: boolean; message: string } }>('/chat/confirm-action', {
+        method: 'POST',
+        body: JSON.stringify({ confirmationToken: token, decision }),
+      });
+      setMessages((prev) => [
+        ...prev.map((m, idx) =>
+          idx === msgIndex ? { ...m, actionResolved: decision === 'CONFIRM' ? ('CONFIRMED' as const) : ('CANCELLED' as const) } : m,
+        ),
+        {
+          role: 'ai',
+          text: res.data.message,
+          meta: decision === 'CONFIRM' ? 'Đã ghi CSDL (Audit Log)' : 'Đã hủy thao tác',
+        },
+      ]);
+    } catch (err: any) {
+      setMessages((prev) => [...prev, { role: 'ai', text: `Lỗi xác nhận: ${err.message}` }]);
+    } finally {
+      setConfirmingToken(null);
+    }
+  }
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#F5F5F3] text-[#18181B]">
-      {/* Sidebar sáng đúng chuẩn Figma Bảo (#FAFAFA + hairline #E4E4E7) */}
+      {/* Sidebar sáng chuẩn Figma Bảo (#FAFAFA + hairline #E4E4E7) */}
       <aside className="w-full md:w-[236px] shrink-0 bg-[#FAFAFA] border-b md:border-b-0 md:border-r border-[#E4E4E7] px-3.5 py-5 flex flex-col gap-5 md:sticky md:top-0 md:h-screen">
         <div className="flex items-center justify-between px-1.5">
           <div className="flex items-center gap-2.5">
@@ -177,7 +231,7 @@ export default function DashboardLayout() {
         <Outlet context={{ openChat: () => setChatOpen(true) }} />
       </main>
 
-      {/* Drawer Chatbot AI (CommandCode API thật) */}
+      {/* Drawer Chatbot AI (7 Tools + Thẻ xác nhận Human-in-the-loop) */}
       {chatOpen && (
         <div className="fixed inset-0 bg-black/25 z-50 flex justify-end">
           <div className="w-full max-w-md bg-white h-full border-l border-[#E4E4E7] flex flex-col">
@@ -195,7 +249,7 @@ export default function DashboardLayout() {
               {messages.map((m, i) => (
                 <div key={i} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
                   <div
-                    className={`max-w-[85%] rounded-[10px] px-3.5 py-2.5 text-[13px] whitespace-pre-wrap ${
+                    className={`max-w-[88%] rounded-[10px] px-3.5 py-2.5 text-[13px] whitespace-pre-wrap ${
                       m.role === 'user'
                         ? 'bg-[#1B365D] text-white'
                         : 'bg-white border border-[#E4E4E7] text-[#18181B]'
@@ -203,19 +257,78 @@ export default function DashboardLayout() {
                   >
                     {m.text}
                   </div>
+
+                  {/* Tool trace badges */}
+                  {m.toolsCalled && m.toolsCalled.length > 0 && (
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {m.toolsCalled.map((t, ti) => (
+                        <span
+                          key={ti}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF2F7] text-[#1B365D] text-[10px] font-mono-num"
+                        >
+                          <Wrench className="w-2.5 h-2.5" />
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Thẻ xác nhận Human-in-the-loop cho acknowledge_alert */}
+                  {m.pendingAction && (
+                    <div className="mt-2 w-full max-w-[92%] rounded-[10px] bg-white border border-[#1B365D]/30 p-3.5 space-y-2.5 shadow-sm">
+                      <div className="flex items-center justify-between text-[12px] font-semibold text-[#1B365D]">
+                        <span className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4" />
+                          Xác nhận cập nhật Cảnh báo #{m.pendingAction.alertId}
+                        </span>
+                        <span className="font-mono-num text-[11px] px-2 py-0.5 rounded bg-amber-50 text-[#B45309]">
+                          {m.pendingAction.currentStatus} → {m.pendingAction.newStatus}
+                        </span>
+                      </div>
+                      <div className="text-[12px] text-[#52525B]">
+                        <div className="font-medium text-[#18181B]">{m.pendingAction.alertTitle}</div>
+                        <div className="mt-1">Ghi chú: “{m.pendingAction.resolutionNote}”</div>
+                      </div>
+                      {m.actionResolved ? (
+                        <div className="text-[11px] font-medium text-[#059669]">
+                          {m.actionResolved === 'CONFIRMED' ? '✓ Đã xác nhận thực hiện' : '✕ Đã hủy đề xuất'}
+                        </div>
+                      ) : (
+                        <div className="flex gap-2 pt-1">
+                          <button
+                            disabled={confirmingToken === m.pendingAction.confirmationToken}
+                            onClick={() =>
+                              handleConfirmAction(i, m.pendingAction!.confirmationToken, 'CONFIRM')
+                            }
+                            className="flex-1 px-3 py-1.5 rounded-[7px] bg-[#1B365D] hover:bg-[#142947] text-white text-[12px] font-medium disabled:opacity-50"
+                          >
+                            Xác nhận thực hiện
+                          </button>
+                          <button
+                            disabled={confirmingToken === m.pendingAction.confirmationToken}
+                            onClick={() =>
+                              handleConfirmAction(i, m.pendingAction!.confirmationToken, 'CANCEL')
+                            }
+                            className="px-3 py-1.5 rounded-[7px] border border-[#E4E4E7] hover:bg-[#FAFAFA] text-[#52525B] text-[12px]"
+                          >
+                            Hủy
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {m.meta && <span className="text-[10px] text-[#71717A] font-mono-num mt-1">{m.meta}</span>}
                 </div>
               ))}
-              {chatLoading && (
-                <div className="text-[12px] text-[#71717A] italic">Đang phản hồi...</div>
-              )}
+              {chatLoading && <div className="text-[12px] text-[#71717A] italic">Đang phản hồi...</div>}
             </div>
 
             <form onSubmit={sendChat} className="p-3 border-t border-[#E4E4E7] bg-white flex gap-2">
               <input
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Hỏi trợ lý AI về tiến độ, SOP..."
+                placeholder="Hỏi tiến độ, cảnh báo, năng suất VTI, SOP..."
                 className="flex-1 rounded-[8px] border border-[#E4E4E7] px-3 py-2 text-[13px] focus:outline-none focus:border-[#1B365D]"
               />
               <button
