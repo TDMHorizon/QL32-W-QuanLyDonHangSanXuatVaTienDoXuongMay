@@ -47,9 +47,9 @@ flowchart LR
 
 | Loại nhánh | Màu trong sơ đồ | Tách ra từ đâu? | Gộp (Merge PR) về đâu? | Khi nào tạo & Quy ước đặt tên |
 |---|---|---|---|---|
-| **`feature/*`** | Cam / Vàng | `develop` | `develop` | Tạo khi thành viên bắt đầu code 1 User Story / Task trên Jira.<br>Cú pháp: `feature/<MA-JIRA>-<mo-ta-ngan>`<br>Ví dụ: `feature/QL32-05-crud-ma-hang`, `feature/QL32-12-ui-nhap-san-luong` |
+| **`feature/*`** | Cam / Vàng | `develop` | `develop` | Tạo khi thành viên bắt đầu code 1 User Story / Task trên Jira (Project TBK Scrum — key `TS`).<br>Cú pháp: `feature/<MA-JIRA>-<mo-ta-ngan>`<br>Ví dụ: `feature/TS-12-crud-ma-hang`, `feature/TS-18-ui-nhap-san-luong` |
 | **`release/*`** | Tím | `develop` | **`main`** (kèm gắn Tag) **VÀ** gộp ngược lại **`develop`** | Tạo vào cuối mỗi Sprint khi tính năng Sprint đó trên `develop` đã đủ để đóng băng, chỉ còn test E2E / sửa lỗi nhỏ và chuẩn bị demo.<br>Cú pháp: `release/v0.1`, `release/v0.2`, `release/v1.0` |
-| **`hotfix/*`** | Đỏ | `main` | **`main`** (tăng bản vá nhỏ như `v0.1.1`) **VÀ** gộp ngược lại **`develop`** | Chỉ tạo khi bản đang chạy công khai trên **Render** (`main`) phát sinh lỗi nghiêm trọng lúc giảng viên chấm / xưởng đang UAT mà `develop` đang có code dở chưa đẩy lên được.<br>Cú pháp: `hotfix/<MA-JIRA>-<loi-khan>` (VD: `hotfix/QL32-45-loi-timeout-chatbot`) |
+| **`hotfix/*`** | Đỏ | `main` | **`main`** (tăng bản vá nhỏ như `v0.1.1`) **VÀ** gộp ngược lại **`develop`** | Chỉ tạo khi bản đang chạy công khai trên **Render** (`main`) phát sinh lỗi nghiêm trọng lúc giảng viên chấm / xưởng đang UAT mà `develop` đang có code dở chưa đẩy lên được.<br>Cú pháp: `hotfix/<MA-JIRA>-<loi-khan>` (VD: `hotfix/TS-45-loi-timeout-chatbot`) |
 
 > **Lưu ý quan trọng:** Không tạo nhánh tên cụt ngủn là `feature`, `release`, `hotfix` để trống trên GitHub. Ba loại này luôn có hậu tố tên việc/phiên bản đi kèm (`feature/...`, `release/...`, `hotfix/...`) và chỉ sinh ra đúng lúc làm việc đó.
 
@@ -67,11 +67,11 @@ flowchart LR
 
 ## 4. Quy tắc Commit & Pull Request hàng ngày của nhóm
 
-1. **Cú pháp Commit (bắt buộc có mã Jira để khớp tiêu chí chấm Mục 5 đề bài):**
+1. **Cú pháp Commit (bắt buộc có mã Jira `TS-…` để Development panel nhận repo và khớp tiêu chí chấm Mục 5 đề bài):**
    ```text
    <MA-JIRA>: <mô tả ngắn gọn việc đã làm>
    ```
-   - Ví dụ đúng: `QL32-08: them API khoa ban ghi san luong sau khi chot`
+   - Ví dụ đúng: `TS-15: them API khoa ban ghi san luong sau khi chot`
    - Ví dụ sai (tránh dùng): `update code`, `fix bug`, `asdf`
 2. **Luồng thao tác chuẩn của 1 thành viên khi nhận task mới:**
    ```bash
@@ -80,14 +80,14 @@ flowchart LR
    git pull origin develop
 
    # Bước 2: Tách nhánh feature mới cho task của mình
-   git checkout -b feature/QL32-08-khoa-san-luong
+   git checkout -b feature/TS-15-khoa-san-luong
 
    # Bước 3: Code xong -> kiểm tra không dính file rác hay .env
    git status
    git add <cac-file-code-vua-sua>
-   git commit -m "QL32-08: them API khoa ban ghi san luong sau khi chot"
+   git commit -m "TS-15: them API khoa ban ghi san luong sau khi chot"
 
    # Bước 4: Đẩy nhánh feature lên GitHub rồi mở Pull Request vào nhánh develop
-   git push -u origin feature/QL32-08-khoa-san-luong
+   git push -u origin feature/TS-15-khoa-san-luong
    ```
 3. **Đảm bảo đóng góp đồng đều:** Mọi thành viên tham gia phát triển hoặc cập nhật tài liệu đặc tả/kiểm thử đều commit bằng tài khoản GitHub cá nhân của mình qua PR để lịch sử `Insights → Contributors` ghi nhận minh bạch.

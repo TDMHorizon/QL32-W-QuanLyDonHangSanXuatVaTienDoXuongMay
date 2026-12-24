@@ -31,7 +31,7 @@ Xây dựng **Website quản lý đơn hàng sản xuất và tiến độ xư�
 2. **Phát hiện sớm nguy cơ trễ ngay trong ca/ngày:** Cảnh báo tự động khi chuyền hụt kế hoạch ngày hoặc chậm nhập sản lượng giờ trên Web và TV xưởng thay vì đợi đến sát ngày giao hàng.
 3. **Chuẩn hóa số liệu năng suất & đối soát lương khoán:** Có báo cáo năng suất chuyền theo ngày/tuần và bảng lương khoán khớp 100% với sản lượng đạt chuẩn đã khóa.
 
-*(Số liệu baseline trước triển khai và kết quả thực đo sẽ được ghi nhận qua khảo sát tuần 1 và đợt UAT tuần 6–7 tại đơn vị thực tế, không tự gán số liệu giả định).*
+*(Số liệu baseline trước triển khai và kết quả thực đo được ghi nhận qua khảo sát Sprint 1 và đợt UAT Sprint 7 tại Xưởng may TBK, không tự gán số liệu giả định).*
 
 ## 4. Định hướng phạm vi & lộ trình dữ liệu trong học kỳ
 

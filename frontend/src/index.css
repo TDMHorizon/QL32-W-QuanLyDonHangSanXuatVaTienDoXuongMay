@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --sidebar: #fafafa;
+  --border: #e4e4e7;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --muted: #71717a;
+  --navy: #1b365d;
+  --navy-hover: #142947;
+  --ok: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

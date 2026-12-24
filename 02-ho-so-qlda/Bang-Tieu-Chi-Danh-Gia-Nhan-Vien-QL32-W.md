@@ -1,0 +1,34 @@
+# BẢNG TIÊU CHÍ ĐÁNH GIÁ SINH VIÊN DỰA VÀO WBS — DỰ ÁN QL32-W
+
+- **Dự án:** Website quản lý đơn hàng sản xuất & tiến độ xưởng may tích hợp Chatbot AI (`QL32-W`)
+- **Nhóm thực hiện:** Nhóm 12 — Xưởng may TBK (**3 SV:** Đỗ Minh Trực, Trần Ngô Trung Kiên, Phan Quốc Bảo · **8 Sprint** · **1 Sprint = 1 tuần**)
+- **Cơ chế chấm:** Chấm điểm định kỳ sau mỗi Sprint dựa trên **khối lượng giờ công & đầu việc WBS** trong [Nhom12-TBK-WBS-Ke-Hoach-Chi-Phi-V2-QL32-W.xlsx](Nhom12-TBK-WBS-Ke-Hoach-Chi-Phi-V2-QL32-W.xlsx) và [MSProject-WBS-8-Sprints-V2-QL32-W.xml](MSProject-WBS-8-Sprints-V2-QL32-W.xml).
+- **File Excel đầy đủ (4 sheet có công thức tự động):** [Bang-Tieu-Chi-Danh-Gia-Nhan-Vien-QL32-W.xlsx](Bang-Tieu-Chi-Danh-Gia-Nhan-Vien-QL32-W.xlsx)
+
+---
+
+## 1. Bảng tiêu chí đánh giá sinh viên (Thang điểm 0–10, có cột Minh chứng)
+
+| Mã | Tiêu chí | Trọng số | Kém (`0 – <3`) | Yếu (`3 – <5`) | Trung bình (`5 – <6,5`) | Khá (`6,5 – <8`) | Giỏi (`8 – 10`) | Minh chứng / nguồn chấm |
+| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **C1** | **Chất lượng công việc** | **25%** | ≥ 3 đầu việc WBS/sprint không đạt DoD, phải làm lại; hoặc 1–2 đầu việc nhưng gây lỗi nghiêm trọng cho cả nhóm (hỏng build/deploy Render, sai công thức năng suất VTI/lương khoán, lệch số liệu WBS/EVM). | 1–2 đầu việc WBS/sprint không đạt DoD, bị trả lại khi review PR, kiểm thử QA hoặc demo Sprint Review. | Đạt DoD và tiêu chí chấp nhận (FR/NFR) cho các đầu việc WBS được giao; còn lỗi nhỏ nhưng sửa xong trong sprint. | Đạt DoD ngay lần đầu; code sạch, UI/UX chuẩn Desktop/Mobile/TV Kiosk, tài liệu QLDA/UML đồng bộ; GVHD/PO đánh giá tốt khi demo. | Vượt yêu cầu: có kiểm thử tự động (Unit/API test, ≥ 30 câu test AI đạt ≥ 80%), tài liệu rõ ràng, đáp ứng trọn vẹn mức Tốt (E8–E10), tạo giá trị cao cho Xưởng may TBK. | Pull Request trên GitHub, kết quả kiểm thử Manual/Auto, biên bản Sprint Review/UAT Xưởng may TBK; tài liệu QLDA (D01, WBS, CPM, EVM) đúng chuẩn. |
+| **C2** | **Tiến độ hoàn thành (theo WBS)** | **20%** | Hoàn thành `< 50%` giờ công WBS cam kết trong sprint; hoặc trễ đầu việc nằm trên đường găng (Critical Path) làm nhóm không đạt mốc M1–M8 / không demo được (`SPI < 0,70`). | Hoàn thành `50–69%` giờ công WBS cam kết; phần còn lại phải dời sang sprint sau hoặc phải tăng ca bù. | Hoàn thành `70–89%` giờ công WBS cam kết, đúng hạn sprint (hoặc hoàn thành 100% sau khi tăng ca bù theo kế hoạch điều chỉnh V2-B). | Hoàn thành `90–100%` giờ công WBS cam kết đúng thời hạn sprint (duy trì `SPI ≥ 0,95`). | Hoàn thành `100%` giờ công WBS trước hạn; nhận thêm gói công việc san tải hoặc hỗ trợ thành viên khác rút ngắn đường găng. | Bảng WBS V1/V2-B (MS Project XML & Excel), tỷ lệ `Giờ WBS HT ÷ Giờ WBS KH` tại sheet `Chấm theo sprint`, Jira (`TBK Scrum – TS`), báo cáo EVM. |
+| **C3** | **Mức độ đóng góp (theo WBS)** | **15%** | Giờ công WBS hoàn thành `< 40%` mức trung bình nhóm trong sprint; hầu như không có commit/sản phẩm bàn giao. | Giờ công WBS hoàn thành đạt `40–69%` mức trung bình nhóm. | Giờ công WBS hoàn thành đạt `70–89%` mức trung bình nhóm. | Giờ công WBS hoàn thành đạt `90–110%` mức trung bình nhóm (hoàn thành đầy đủ phần việc WBS theo vai trò). | `> 110%` mức trung bình nhóm và đảm nhận hạng mục khó/đường găng (Chatbot AI CommandCode, CSDL 17 bảng, Figma + FE Demo 5 vai, Deploy Render). | Tỷ lệ `Giờ WBS HT của SV ÷ TB nhóm (= Tổng giờ WBS HT của sprint ÷ 3)`; lịch sử commit/PR trên GitHub & issue Jira `TS`. |
+| **C4** | **Tuân thủ quy trình Scrum & quy định** | **15%** | Vi phạm nghiêm trọng `≥ 2` lần/sprint (lộ API key CommandCode / `.env` lên GitHub, dùng dữ liệu Xưởng may TBK chưa ẩn danh PII, push thẳng lên `main`/`develop` gây lỗi, vắng họp Scrum không phép). | Vi phạm nghiêm trọng 1 lần/sprint; hoặc vi phạm nhẹ `≥ 2` lần/sprint (commit/PR thiếu mã `TS-…`, quên cập nhật Jira, trễ họp). | Vi phạm nhẹ 1 lần/sprint (đi trễ Daily Scrum, cập nhật board Jira chậm, commit sai quy ước) nhưng đã khắc phục ngay. | Không vi phạm; tham gia đầy đủ Sprint Planning, Daily Scrum, Sprint Review, Retrospective; tuân thủ GitFlow, Jira `TS` & bảo mật `.env`/PII. | Không vi phạm + chủ động phát hiện sớm vi phạm/rủi ro của nhóm (quá tải tài nguyên, thiếu mã `TS`, lệch đồng bộ WBS–code) và hỗ trợ khắc phục. | Lịch sử GitFlow & Pull Request trên GitHub (gắn mã `TS-…`), lịch sử cập nhật board Jira `TS`, biên bản họp Scrum, kiểm tra bảo mật `.env` & ẩn danh PII. |
+| **C5** | **Làm việc nhóm & giao tiếp** | **15%** | Không phản hồi `> 48` giờ hoặc gây xung đột kéo dài; điểm đánh giá chéo TB `< 2,0/5`. | Phản hồi chậm (`24–48` giờ), ít chia sẻ tiến độ/vướng mắc; đánh giá chéo TB `2,0–2,9/5`. | Phản hồi trong ngày, phối hợp được khi được giao việc; đánh giá chéo TB `3,0–3,4/5`. | Chủ động báo vướng mắc (blocker) sớm, phối hợp tốt giữa FE–BE–FULL và review bài cho bạn; đánh giá chéo TB `3,5–4,2/5`. | Tích cực hỗ trợ, tiếp nhận san tải gói WBS, hướng dẫn thành viên khác, trình bày demo/bảo vệ tốt; đánh giá chéo TB `> 4,2/5`. | Phiếu đánh giá chéo cuối mỗi sprint (thang 1–5), nhật ký trao đổi nhóm (Zalo/Meet), lịch sử phối hợp bàn giao artifact giữa BE–FE–FULL. |
+| **C6** | **Cải tiến & chủ động** | **10%** | Thụ động; lặp lại lỗi đã được góp ý ở sprint trước mà không khắc phục. | Không có đề xuất cải tiến; chậm tiếp thu và sửa lỗi sau góp ý. | Mặc định 5 điểm; đạt `5,5–6,5` điểm nếu có góp ý nhỏ trong Retrospective (tối ưu form nhập liệu, checklist test, chuẩn hóa tài liệu). | Có đề xuất được nhóm áp dụng (kỹ thuật san tải, mẫu tài liệu, dựng FE Demo tương tác, tối ưu CSDL/API) giúp tiết kiệm thời gian/chi phí. | Cải tiến mang lại giá trị đo được rõ rệt (lập phương án V2-B cứu tiến độ & tiết kiệm chi phí ETC, tối ưu token LLM CommandCode, tính năng nổi bật) được GVHD/PO ghi nhận. | Biên bản Retrospective, kế hoạch điều chỉnh V2-B (tiết kiệm 140k san tải & 586k ETC), bản FE Demo tương tác, ghi nhận của GVHD & Xưởng may TBK. |
+
+**Thang xếp loại:** `0 – <3`: Kém · `3 – <5`: Yếu · `5 – <6,5`: Trung bình · `6,5 – <8`: Khá · `8 – 10`: Giỏi.
+
+---
+
+## 2. Kết quả tổng hợp chấm điểm theo WBS (Đã chấm Sprint 1–3 đến mốc giữa kỳ `14/12/2026`)
+
+| Mã | Họ tên | Vai trò | S1 | S2 | S3 | S4–S8 | Điểm quá trình (TB S1–S3) | Xếp loại tạm tính | Cảnh báo |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SV1** | **Đỗ Minh Trực** (`2180606023`) | PM / Tech Lead / Fullstack | 8.33 | 7.78 | 8.18 | *Chưa chấm* | **8.10** | **Giỏi** | — |
+| **SV2** | **Trần Ngô Trung Kiên** (`2180607664`) | Backend / BA / QA-QC | 8.28 | 7.48 | 7.65 | *Chưa chấm* | **7.80** | **Khá** | — |
+| **SV3** | **Phan Quốc Bảo** (`2280600227`) | Frontend / UI-UX Designer | 7.88 | 6.90 | 8.33 | *Chưa chấm* | **7.70** | **Khá** | — |
+| | **Trung bình nhóm** | | **8.16** | **7.39** | **8.05** | | **7.87** | **Khá** | |
+
+*(Chi tiết từng đầu việc WBS, giờ kế hoạch/hoàn thành, tỷ lệ đóng góp so với trung bình nhóm và minh chứng từng Sprint xem tại sheet `Chấm theo sprint` trong file Excel.)*

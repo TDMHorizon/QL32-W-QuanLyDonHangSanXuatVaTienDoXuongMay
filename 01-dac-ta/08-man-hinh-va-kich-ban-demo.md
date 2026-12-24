@@ -24,7 +24,7 @@ Nguồn: `00-ke-hoach/THONG-TIN-NGHIEP-VU.md`.
 
 ## 2. Kịch bản Demo bảo vệ E2E (khớp MVP + Mức Tốt)
 
-**Điều kiện chuẩn bị:** Dịch vụ đã chạy ổn định trên URL công khai **Render**; dữ liệu seed/UAT ẩn danh đã nạp sẵn; `COMMAND_CODE_API_KEY` và `TV_KIOSK_TOKEN` đã cấu hình trên env.
+**Điều kiện chuẩn bị:** Dịch vụ đã chạy ổn định trên URL công khai **Render + tên miền `.com`**; dữ liệu seed/UAT ẩn danh từ Xưởng may TBK đã nạp sẵn; `COMMAND_CODE_API_KEY` và `TV_KIOSK_TOKEN` đã cấu hình trên env.
 
 1. **Thiết lập & Danh mục (Admin / Kế hoạch):** Đăng nhập xem danh sách tài khoản đủ 5 vai, **Danh mục Mã hàng** (có định mức & đơn giá khoán) và danh mục Chuyền/Ca.
 2. **Đơn hàng & Biến động (Kế hoạch):** Tạo đơn hàng mới từ Danh mục Mã hàng → chia kế hoạch 1 mã hàng chạy trên 2 chuyền theo ngày + ca; thử điều chỉnh tăng số lượng / dời hạn giao trên một đơn `Đang sản xuất` kèm lý do biến động.
@@ -42,4 +42,4 @@ Nguồn: `00-ke-hoach/THONG-TIN-NGHIEP-VU.md`.
 
 ## 3. Yêu cầu Video Demo nộp kèm
 
-- Thời lượng **5 – 7 phút**, quay trực tiếp trên đường dẫn Render công khai, trình diễn trọn vẹn luồng MVP, Chatbot AI và cả 3 hạng mục mức Tốt như kịch bản trên.
+- Thời lượng **5 – 7 phút**, quay trực tiếp trên tên miền `.com` / đường dẫn Render công khai, trình diễn trọn vẹn luồng MVP, Chatbot AI và cả 3 hạng mục mức Tốt như kịch bản trên.

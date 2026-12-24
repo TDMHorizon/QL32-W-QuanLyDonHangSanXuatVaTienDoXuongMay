@@ -8,12 +8,15 @@
 |---|---|
 | STT / Mã | 94 / **QL32-W** |
 | Tên đề tài | Website quản lý đơn hàng sản xuất và tiến độ xưởng may tích hợp chatbot AI |
+| Đơn vị tiếp nhận | **Xưởng may TBK** (địa bàn TP.HCM) |
+| Nhóm thực hiện | **Nhóm 12**: Đỗ Minh Trực (Fullstack / Tech Lead / QA-QC) · Phan Quốc Bảo (FE / UI-UX) · Trần Ngô Trung Kiên (BE / BA / QA-QC) |
+| Thời gian thực hiện | **`17/11/2026 – 11/01/2027`** (**56 ngày lịch / 40 ngày làm việc**, 8 Sprints × 6 giai đoạn) |
 | Lĩnh vực | 32. Sản xuất |
 | Học phần | Quản lý dự án công nghệ thông tin (MAN104) |
 | Nền tảng | Web app (front-end + back-end API; có Web Responsive di động cho Tổ trưởng & Công nhân) |
 | Mục tiêu sản phẩm | **MVP + mức Tốt** |
-| Dữ liệu & áp dụng thực tế | Sprint phát triển dùng **seed mô phỏng chuẩn hóa**; giai đoạn UAT (tuần 6–7) nạp **dữ liệu mẫu khảo sát từ xưởng thật đã ẩn danh thông tin cá nhân (PII)** để dùng thử trên Render |
-| Hosting demo | **Render** (URL công khai) |
+| Dữ liệu & áp dụng thực tế | Sprint phát triển dùng **seed mô phỏng chuẩn hóa**; giai đoạn **Sprint 7 — Testing & UAT** nạp **dữ liệu mẫu khảo sát từ Xưởng may TBK đã ẩn danh thông tin cá nhân (PII)** để dùng thử trên Render |
+| Hosting & Tên miền | **Render** (Web Starter + PostgreSQL Basic) + Tên miền riêng **`.com`** (`25.000 VNĐ/năm` đầu) |
 | LLM chatbot | **CommandCode Provider API** (User API Key) |
 | Stack chi tiết FE/BE/DB | Còn bàn (Q10) — không chặn phạm vi nghiệp vụ |
 

@@ -22,9 +22,9 @@ Hệ thống là ứng dụng Web quản lý xuyên suốt từ khâu nhận đ�
 | **Cơ sở dữ liệu** | Quan hệ (ERD ≥ 8 bảng, dự kiến ~14 bảng): người dùng, vai trò, công nhân, chuyền, mã hàng dùng chung, đơn hàng, chi tiết đơn, kế hoạch ca, SL giờ chuyền, SL ca công nhân, cảnh báo, đơn giá/kỳ lương, chat log & audit log |
 | **Tri thức SOP nội bộ** | Tài liệu markdown/JSON chuẩn hóa quy tắc tính trễ, công thức năng suất, quy chế lương khoán, quy trình chốt ca được BE nạp làm ngữ cảnh chuẩn cho Chatbot |
 | **Dịch vụ LLM ngoài** | **CommandCode Provider API** (`POST /chat/completions`) nhận prompt + schema tools từ BE qua HTTPS |
-| **Hạ tầng triển khai** | **Render** cung cấp URL Web công khai phục vụ Sprint Review, UAT tại xưởng và bảo vệ đồ án |
+| **Hạ tầng triển khai** | **Render** (Web Starter + PostgreSQL Basic) gắn **tên miền `.com`** phục vụ Sprint Review, UAT tại Xưởng may TBK và bảo vệ đồ án |
 
-*(Stack ngôn ngữ/framework chi tiết FE/BE/DB được chốt tại quyết định kỹ thuật Q10 trước Sprint 1).*
+*(Stack ngôn ngữ/framework chi tiết FE/BE/DB được chốt tại quyết định kỹ thuật Q10 ở Sprint 3 trước khi mở Sprint 4 Code).*
 
 ## 3. Luồng nghiệp vụ khép kín (End-to-End)
 
