@@ -65,13 +65,13 @@ async function main() {
     },
   });
 
-  await prisma.productionLine.upsert({
+  const line2 = await prisma.productionLine.upsert({
     where: { code: 'CHUYEN-2' },
     update: {},
     create: { code: 'CHUYEN-2', name: 'Chuyền 2 — Quần tây', capacityWorkers: 20 },
   });
 
-  await prisma.worker.upsert({
+  const workerCn02 = await prisma.worker.upsert({
     where: { workerCode: 'CN-02' },
     update: { productionLineId: line1.id, userId: userMap['cn02@tbk.vn'] },
     create: {
@@ -136,14 +136,15 @@ async function main() {
     include: { items: true },
   });
 
+  let plan1 = null;
   if (order1.items[0]) {
-    await prisma.productionPlan.upsert({
+    plan1 = await prisma.productionPlan.upsert({
       where: {
         orderItemId_productionLineId_shiftId_planDate: {
           orderItemId: order1.items[0].id,
           productionLineId: line1.id,
           shiftId: shift1.id,
-          planDate: new Date('2026-12-19'),
+          planDate: new Date('2026-12-24'),
         },
       },
       update: {},
@@ -151,15 +152,135 @@ async function main() {
         orderItemId: order1.items[0].id,
         productionLineId: line1.id,
         shiftId: shift1.id,
-        planDate: new Date('2026-12-19'),
-        targetQty: 120,
+        planDate: new Date('2026-12-24'),
+        targetQty: 260,
         status: 'IN_PROGRESS',
         createdBy: userMap['kehoach@tbk.vn'],
       },
     });
   }
 
-  console.log('[Seed] Done! Demo accounts ready (password: 123456).');
+  // Seed hourly_outputs & shift_worker_outputs for VTI productivity & Worker read-tools
+  if (plan1) {
+    const existingHourly = await prisma.hourlyOutput.count({ where: { productionPlanId: plan1.id } });
+    if (existingHourly === 0) {
+      await prisma.hourlyOutput.createMany({
+        data: [
+          {
+            productionPlanId: plan1.id,
+            slotStart: '07:30',
+            slotEnd: '09:30',
+            goodQty: 120,
+            defectQty: 3,
+            workerCount: 15,
+            status: 'CONFIRMED',
+            confirmedBy: userMap['totruong1@tbk.vn'],
+            confirmedAt: new Date(),
+            createdBy: userMap['totruong1@tbk.vn'],
+          },
+          {
+            productionPlanId: plan1.id,
+            slotStart: '09:30',
+            slotEnd: '11:30',
+            goodQty: 100,
+            defectQty: 2,
+            workerCount: 15,
+            status: 'CONFIRMED',
+            confirmedBy: userMap['totruong1@tbk.vn'],
+            confirmedAt: new Date(),
+            createdBy: userMap['totruong1@tbk.vn'],
+          },
+        ],
+      });
+    }
+
+    await prisma.shiftWorkerOutput.upsert({
+      where: {
+        productionPlanId_workerId: {
+          productionPlanId: plan1.id,
+          workerId: workerCn02.id,
+        },
+      },
+      update: { goodQty: 45, status: 'CONFIRMED' },
+      create: {
+        productionPlanId: plan1.id,
+        workerId: workerCn02.id,
+        goodQty: 45,
+        status: 'CONFIRMED',
+        confirmedBy: userMap['totruong1@tbk.vn'],
+        confirmedAt: new Date(),
+      },
+    });
+  }
+
+  // Seed 3 sample alerts (for list_production_alerts & acknowledge_alert Human-in-the-loop)
+  const existingAlerts = await prisma.alert.count();
+  if (existingAlerts === 0) {
+    await prisma.alert.createMany({
+      data: [
+        {
+          alertType: 'BEHIND_PLAN',
+          severity: 'HIGH',
+          title: 'Chuyền 1 hụt kế hoạch ca sáng (220/260 SP)',
+          message: 'Chuyền 1 đạt 220/260 SP mã SM-01, còn thiếu 40 SP so với mục tiêu ca sáng.',
+          orderId: order1.id,
+          productionLineId: line1.id,
+          status: 'OPEN',
+        },
+        {
+          alertType: 'LATE_HOURLY_INPUT',
+          severity: 'MEDIUM',
+          title: 'Chuyền 2 chậm nhập sản lượng khung 09:30–11:30',
+          message: 'Chuyền 2 chưa ghi nhận sản lượng giờ khung 09:30–11:30 quá 30 phút.',
+          orderId: order1.id,
+          productionLineId: line2.id,
+          status: 'OPEN',
+        },
+        {
+          alertType: 'OVERDUE_ORDER',
+          severity: 'CRITICAL',
+          title: 'Cảnh báo tiến độ đơn DH-2026-001 (38,8% / 6 ngày còn lại)',
+          message: 'Đơn DH-2026-001 mới hoàn thành 310/800 SP, cần cân chuyền bổ sung để kịp hạn 30/12.',
+          orderId: order1.id,
+          productionLineId: line1.id,
+          status: 'OPEN',
+        },
+      ],
+    });
+  }
+
+  // Seed 1 sample payroll period + line for CN-02 (for get_payroll_period & get_my_output_and_payroll)
+  const period = await prisma.payrollPeriod.upsert({
+    where: { periodCode: 'KL-2026-12' },
+    update: {},
+    create: {
+      periodCode: 'KL-2026-12',
+      startDate: new Date('2026-12-01'),
+      endDate: new Date('2026-12-31'),
+      status: 'DRAFT',
+    },
+  });
+
+  await prisma.payrollLine.upsert({
+    where: {
+      payrollPeriodId_workerId_productId: {
+        payrollPeriodId: period.id,
+        workerId: workerCn02.id,
+        productId: sku1.id,
+      },
+    },
+    update: { totalGoodQty: 45, unitPieceRate: 18500, totalAmount: 832500 },
+    create: {
+      payrollPeriodId: period.id,
+      workerId: workerCn02.id,
+      productId: sku1.id,
+      totalGoodQty: 45,
+      unitPieceRate: 18500,
+      totalAmount: 832500,
+    },
+  });
+
+  console.log('[Seed] Done! Demo accounts, alerts, hourly outputs & payroll ready (password: 123456).');
 }
 
 main()
