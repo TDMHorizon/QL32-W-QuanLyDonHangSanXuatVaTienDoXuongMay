@@ -2,6 +2,7 @@ import {
   Bell,
   Calendar,
   CheckCircle2,
+  ClipboardCheck,
   FileText,
   Layers,
   LayoutGrid,
@@ -11,6 +12,7 @@ import {
   Shield,
   Tag,
   TrendingUp,
+  Tv,
   UserCheck,
   Wallet,
   Wrench,
@@ -71,14 +73,16 @@ export default function DashboardLayout() {
         { to: '/products', label: 'Mã hàng', icon: Tag },
         { to: '/orders', label: 'Đơn hàng', icon: FileText },
         { to: '/plans', label: 'Kế hoạch', icon: Calendar },
+        { to: '/m/hourly', label: 'Nhập SL giờ', icon: ClipboardCheck },
+        { to: '/alerts', label: 'Cảnh báo', icon: Bell },
+        { to: '/productivity', label: 'Năng suất', icon: TrendingUp },
+        { to: '/payroll', label: 'Lương khoán', icon: Wallet },
+        { to: '/tv/board', label: 'TV Kiosk', icon: Tv },
         { to: '/worker', label: 'Cá nhân CN', icon: UserCheck },
       ];
 
   const upcomingItems = [
     { label: 'Chuyền & Ca', icon: Layers },
-    { label: 'Cảnh báo', icon: Bell },
-    { label: 'Năng suất', icon: TrendingUp },
-    { label: 'Lương khoán', icon: Wallet },
     { label: 'Quản trị', icon: Shield },
   ];
 

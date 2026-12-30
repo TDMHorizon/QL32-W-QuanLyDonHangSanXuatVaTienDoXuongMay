@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Tiến độ MVP — QL32-W (Nhóm 12 TBK)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f5f3;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --ink: #18181b;
+      --ink-2: #52525b;
+      --muted: #71717a;
+      --navy: #1b365d;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .deck { width: 100%; max-width: 1120px; }
+    .slide {
+      display: none;
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 44px 52px;
+      min-height: 620px;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .slide.active { display: flex; }
+    .slide-dark { background: #09090b; color: #fafafa; }
+    .slide-top {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px;
+    }
+    .slide-dark .slide-top { border-color: #27272a; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; color: var(--navy);
+    }
+    .slide-dark .brand { color: #93c5fd; }
+    .badge-tbk {
+      background: var(--navy); color: #fff; font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 6px;
+    }
+    h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+    .slide-dark h1 { color: #fafafa; }
+    h2 { font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .subtitle { font-size: 16px; color: var(--ink-2); }
+    .slide-dark .subtitle { color: #a1a1aa; }
+    .content { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 24px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .slide-dark .card { background: #141417; border-color: #27272a; }
+    .kpi { font-size: 32px; font-weight: 700; color: var(--navy); margin-top: 6px; }
+    .kpi.ok { color: var(--ok); }
+    .kpi.warn { color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #f4f4f5; }
+    th { background: #fafafa; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    }
+    .pill-ok { background: #ecfdf5; color: var(--ok); }
+    .pill-warn { background: #fffbeb; color: #b45309; }
+    .pill-navy { background: #eef2f7; color: var(--navy); }
+    .slide-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .slide-dark .slide-foot { border-color: #27272a; color: #a1a1aa; }
+    .controls {
+      margin-top: 16px; display: flex; align-items: center; justify-content: space-between;
+      color: #cbd5e1; font-size: 13px;
+    }
+    .btn {
+      background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 16px;
+      border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500;
+    }
+    .btn:hover { background: #334155; }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--ink-2); }
+    ul.clean li strong { color: var(--ink); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { display: flex !important; box-shadow: none; border-radius: 0; page-break-after: always; min-height: 100vh; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Slide 1: Bìa -->
+    <section class="slide slide-dark active">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> QL32-W · MAN104 (HUTECH)</span>
+        <span class="mono" style="font-size:13px;color:#a1a1aa">Cập nhật: 30/12/2026</span>
+      </div>
+      <div class="content">
+        <div class="mono" style="color:#60a5fa;font-size:14px;font-weight:600">BÁO CÁO TIẾN ĐỘ MVP &amp; MỨC TỐT (WBS 4.2.4 · TS-101)</div>
+        <h1>Hệ thống quản lý đơn hàng sản xuất &amp; tiến độ xưởng may tích hợp Chatbot AI</h1>
+        <p class="subtitle">Nhóm 12 — Xưởng may TBK · Đỗ Minh Trực (FULL/Lead) · Phan Quốc Bảo (FE/UI-UX) · Trần Ngô Trung Kiên (BE/BA/QA)</p>
+      </div>
+      <div class="slide-foot">
+        <span>GVHD: ThS. Nguyễn Hữu Trung</span>
+        <span class="mono">01 / 06</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Tổng quan tiến độ theo kế hoạch V2-B -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> Tổng quan tiến độ (Kế hoạch V2-B)</span>
+        <span class="mono" style="font-size:12px;color:#71717a">30/12/2026</span>
+      </div>
+      <div class="content">
+        <h2>Hiện trạng bàn giao theo mốc V2-B</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div style="font-size:13px;color:#71717a">GĐ 1–3 · Khảo sát, Phân tích, Thiết kế</div>
+            <div class="kpi ok mono">100%</div>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">Đủ 6 sơ đồ UML/CSDL, Figma 13 màn, OpenAPI v1 &amp; DB 17 bảng.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:13px;color:#71717a">GĐ 4 · Frontend UI/UX (E1–E10)</div>
+            <div class="kpi mono">100%</div>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">Hoàn tất toàn bộ màn Desktop, Mobile ≥375px, TV Kiosk &amp; Chat AI.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:13px;color:#71717a">Mốc phát hành gần nhất</div>
+            <div class="kpi warn mono">v0.1</div>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">Đã tag v0.1 trên main; chuẩn bị ghép BE 4.2.1/4.3.1 cho v0.2.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Phạm vi giữ nguyên 100% (E1–E10) · Hạn bảo vệ: 11/01/2027</span>
+        <span class="mono">02 / 06</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: Ma trận Epic MVP (E1-E7) -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> Tiến độ MVP (E1 – E7)</span>
+        <span class="mono" style="font-size:12px;color:#71717a">Tag v0.1 → v0.2</span>
+      </div>
+      <div class="content">
+        <h2>Chi tiết các Epic MVP cốt lõi</h2>
+        <table>
+          <thead>
+            <tr><th>Epic</th><th>Nội dung</th><th>Frontend</th><th>Backend / AI</th><th>Trạng thái</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono"><strong>E1</strong></td><td>Auth, RBAC 5 vai &amp; Cá nhân CN</td><td>LoginPage, DashboardLayout, WorkerProfile</td><td>auth.routes (JWT, Kiosk Token)</td><td><span class="pill pill-ok">Đã ghép DB</span></td></tr>
+            <tr><td class="mono"><strong>E2</strong></td><td>Danh mục Mã hàng &amp; Đơn hàng biến động</td><td>ProductsPage, OrdersPage (409 rule)</td><td>products.routes, orders.routes</td><td><span class="pill pill-ok">Đã ghép DB</span></td></tr>
+            <tr><td class="mono"><strong>E3</strong></td><td>Chuyền, Ca &amp; Kế hoạch sản xuất</td><td>PlansPage theo ngày + ca</td><td>plans.routes</td><td><span class="pill pill-ok">Đã ghép DB</span></td></tr>
+            <tr><td class="mono"><strong>E4</strong></td><td>SL giờ cấp chuyền &amp; phân bổ cuối ca</td><td>HourlyOutputPage (Mobile ≥375px, 3 chạm)</td><td>Chờ BE 4.2.1</td><td><span class="pill pill-warn">FE xong</span></td></tr>
+            <tr><td class="mono"><strong>E5</strong></td><td>3 loại Cảnh báo tự động</td><td>AlertsPage (Quá hạn / Hụt KH / Chậm nhập)</td><td>Chờ BE 4.2.1</td><td><span class="pill pill-warn">FE xong</span></td></tr>
+            <tr><td class="mono"><strong>E6</strong></td><td>Báo cáo Năng suất VTI</td><td>ProductivityPage (biểu đồ + bảng)</td><td>Chờ BE 4.2.1</td><td><span class="pill pill-warn">FE xong</span></td></tr>
+            <tr><td class="mono"><strong>E7</strong></td><td>Chatbot AI Q&amp;A + SOP nội bộ</td><td>Chat Drawer nổi trong App Shell</td><td>chat.routes + chatbot.service</td><td><span class="pill pill-ok">Đã ghép AI</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>Task Jira liên quan: TS-94, TS-96, TS-99, TS-100, TS-101</span>
+        <span class="mono">03 / 06</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: Mức Tốt (E8-E10) -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> Tiến độ Mức Tốt (E8 – E10)</span>
+        <span class="mono" style="font-size:12px;color:#71717a">TS-105 &amp; TS-106</span>
+      </div>
+      <div class="content">
+        <h2>Hoàn thiện tính năng nâng cao</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-navy mono">E8 · /tv/board</span>
+            <h3 style="font-size:18px;margin-top:10px">Dashboard TV Kiosk</h3>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">Giao diện nền tối 1920×1080 cho màn hình xưởng, xác thực Kiosk Token chỉ đọc, tự làm mới 30s.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-navy mono">E9 · /payroll</span>
+            <h3 style="font-size:18px;margin-top:10px">Lương khoán &amp; Phiếu lương</h3>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">Tính lương từ SL ca + SL bảo lưu (đơn hủy) × đơn giá SKU; hỗ trợ chốt kỳ khóa SL bất biến.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-ok mono">E10 · 7 Tools AI</span>
+            <h3 style="font-size:18px;margin-top:10px">Tool Calling + Xác nhận</h3>
+            <p style="font-size:13px;color:#52525b;margin-top:6px">6 read-tools theo RBAC và 1 write-tool <code>acknowledge_alert</code> qua thẻ xác nhận 2 bước (Human-in-the-loop).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Kiểm thử build Frontend: tsc --noEmit (0 lỗi) · vite build (2.99s)</span>
+        <span class="mono">04 / 06</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Chatbot AI & Trải nghiệm UI/UX -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> Điểm nhấn UI/UX &amp; Chatbot AI</span>
+        <span class="mono" style="font-size:12px;color:#71717a">Figma Design System</span>
+      </div>
+      <div class="content">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:10px">Hệ thống thiết kế đồng nhất</h3>
+            <ul class="clean">
+              <li><strong>Bảng màu:</strong> Nền #F5F5F3, Sidebar #FAFAFA, Navy #1B365D, Đạt #059669, Cảnh báo #D97706, Khóa 409 #DC2626.</li>
+              <li><strong>Typography:</strong> Be Vietnam Pro (UI tiếng Việt) + JetBrains Mono (số liệu tabular).</li>
+              <li><strong>Đa thiết bị:</strong> Desktop 1440×900, Mobile Web ≥375px cho Tổ trưởng/CN, TV Kiosk 1920×1080.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:10px">Chat Widget nổi &amp; An toàn AI</h3>
+            <ul class="clean">
+              <li><strong>Drawer tích hợp mọi trang:</strong> Tra cứu nhanh tiến độ đơn, cảnh báo, năng suất VTI &amp; SOP nội bộ.</li>
+              <li><strong>Minh bạch công cụ:</strong> Hiển thị badge tên tool AI đã gọi ngay dưới câu trả lời.</li>
+              <li><strong>An toàn nghiệp vụ:</strong> AI không tự sửa dữ liệu nhạy cảm; <code>acknowledge_alert</code> bắt buộc xác nhận người dùng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Đồng bộ 100% giữa Figma, Code React/Vite/Tailwind và Backend Express/Prisma</span>
+        <span class="mono">05 / 06</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: Kế hoạch về đích -->
+    <section class="slide slide-dark">
+      <div class="slide-top">
+        <span class="brand"><span class="badge-tbk">TBK</span> Kế hoạch về đích (31/12 – 11/01/2027)</span>
+        <span class="mono" style="font-size:12px;color:#a1a1aa">12 ngày còn lại</span>
+      </div>
+      <div class="content">
+        <h2>Các bước tiếp theo để bảo vệ đúng hạn 11/01/2027</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="mono" style="color:#60a5fa;font-size:12px;font-weight:700">31/12 – 04/01</div>
+            <h3 style="font-size:18px;margin-top:8px">Ghép BE &amp; Code Freeze</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin-top:6px">Nối API thật cho E4–E6, E8–E9; phát hành Tag v0.2 và đóng băng mã nguồn (M6).</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="color:#fbbf24;font-size:12px;font-weight:700">05/01 – 06/01</div>
+            <h3 style="font-size:18px;margin-top:8px">Testing &amp; UAT Xưởng TBK</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin-top:6px">Manual + Auto test (Hộp trắng/Hộp đen, ≥30 câu AI) và nghiệm thu thực địa ẩn danh PII (M7).</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="color:#34d399;font-size:12px;font-weight:700">07/01 – 11/01</div>
+            <h3 style="font-size:18px;margin-top:8px">Deploy &amp; Bảo vệ v1.0</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin-top:6px">Deploy Render + tên miền .com, quay video demo 5–7 phút, hoàn thiện D01–D27 &amp; Tag v1.0 (M8).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Cảm ơn Thầy và các bạn đã lắng nghe · Nhóm 12 TBK</span>
+        <span class="mono">06 / 06</span>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="prev">← Trước</button>
+      <span class="mono" id="counter">Slide 1 / 6</span>
+      <button class="btn" id="next">Sau →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    function show(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+      document.getElementById('counter').textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    document.getElementById('prev').onclick = () => show(idx - 1);
+    document.getElementById('next').onclick = () => show(idx + 1);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  </script>
+</body>
+</html>
